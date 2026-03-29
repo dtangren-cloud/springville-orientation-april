@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Springville Leader Orientation Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-mid: #243560;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f9f6f0;
+    --warm-gray: #e8e2d8;
+    --text: #2c2c2c;
+    --text-light: #666;
+    --white: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .header-label {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .header-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+  }
+
+  .gold-rule {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 18px 0;
+    border-radius: 2px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 4px;
+    align-items: center;
+    margin-top: 6px;
+  }
+
+  .header-meta-item {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.80);
+  }
+
+  .header-meta-sep {
+    color: var(--gold);
+    font-size: 14px;
+  }
+
+  /* OVERVIEW CARDS */
+  .overview {
+    max-width: 960px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px 18px;
+    border: 1px solid var(--warm-gray);
+    border-top: 3px solid var(--gold);
+    text-align: center;
+  }
+
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-card .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* INFO CARDS */
+  .info-card {
+    background: var(--white);
+    border: 1px solid var(--warm-gray);
+    border-radius: 10px;
+    padding: 22px 24px;
+    border-top: 3px solid var(--navy);
+  }
+
+  .info-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+
+  .info-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .info-list li {
+    font-size: 14px;
+    color: var(--text);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .info-list li::before {
+    content: '·';
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: 700;
+    position: absolute;
+    left: 0;
+    top: -2px;
+  }
+
+  .info-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .info-text strong {
+    color: var(--navy);
+  }
+
+  /* REGISTRATION CARDS */
+  .reg-card {
+    background: var(--white);
+    border: 1px solid var(--warm-gray);
+    border-radius: 10px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .reg-inperson { border-top: 3px solid var(--gold); }
+  .reg-virtual  { border-top: 3px solid var(--navy-mid); }
+
+  .reg-icon { font-size: 24px; line-height: 1; }
+
+  .reg-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .reg-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-light);
+    flex: 1;
+  }
+
+  .reg-desc strong { color: var(--navy); }
+
+  .reg-btn {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border-radius: 6px;
+    letter-spacing: 0.3px;
+    text-align: center;
+    transition: background 0.15s;
+  }
+
+  .reg-btn:hover { background: var(--navy-mid); }
+
+  .reg-btn-virtual {
+    background: var(--navy-mid);
+  }
+
+  .zoom-info {
+    font-size: 11px;
+    color: var(--text-light);
+    letter-spacing: 0.3px;
+    text-align: center;
+  }
+
+  /* SECTION HEADING */
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  /* HOW IT WORKS */
+  .how-it-works {
+    max-width: 960px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+  }
+
+  .how-it-works p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-light);
+    background: var(--white);
+    border: 1px solid var(--warm-gray);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 0;
+  }
+
+  .how-it-works p strong {
+    color: var(--navy);
+  }
+
+  /* TIMELINE / SESSION BLOCKS */
+  .sessions {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .session-block {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--warm-gray);
+    overflow: hidden;
+  }
+
+  .session-header {
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .session-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .session-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .session-body {
+    padding: 6px 0;
+  }
+
+  .stop-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--warm-gray);
+  }
+
+  .stop-row:last-child {
+    border-bottom: none;
+  }
+
+  .stop-row:hover {
+    background: var(--cream);
+  }
+
+  .stop-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .stop-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .stop-location {
+    font-size: 12px;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  .stop-time {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .time-range {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy-mid);
+  }
+
+  .duration-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: var(--warm-gray);
+    color: var(--text-light);
+    border-radius: 99px;
+    padding: 2px 8px;
+    margin-top: 3px;
+  }
+
+  /* LOCATIONS TABLE */
+  .locations {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+
+  .location-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--warm-gray);
+  }
+
+  .location-table thead {
+    background: var(--navy-mid);
+    color: var(--white);
+  }
+
+  .location-table thead th {
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .location-table tbody tr:nth-child(even) {
+    background: var(--cream);
+  }
+
+  .location-table tbody tr:hover {
+    background: #f0ece4;
+  }
+
+  .location-table td {
+    padding: 13px 18px;
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px solid var(--warm-gray);
+    vertical-align: middle;
+  }
+
+  .location-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .location-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  td.name-cell {
+    font-weight: 600;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+  }
+
+  /* NOTE BOX */
+  .note-box {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+
+  .note-inner {
+    background: var(--white);
+    border: 1px solid var(--warm-gray);
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .note-icon {
+    font-size: 22px;
+    line-height: 1;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .note-inner p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-light);
+  }
+
+  .note-inner p strong {
+    color: var(--navy);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    color: var(--text-light);
+    border-top: 1px solid var(--warm-gray);
+    letter-spacing: 0.3px;
+  }
+
+  @media (max-width: 640px) {
+    .header h1 { font-size: 26px; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    .sessions-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-label">Welfare &amp; Self-Reliance Services</div>
+    <h1>Leader Resource Orientation</h1>
+    <div class="gold-rule"></div>
+    <div class="header-meta">
+      <span class="header-meta-item">📅 Saturday, April 11, 2026</span>
+      <span class="header-meta-sep">·</span>
+      <span class="header-meta-item">📍 Springville Welfare Complex</span>
+      <span class="header-meta-sep">·</span>
+      <span class="header-meta-item">655 S. 1750 W, Springville UT</span>
+    </div>
+  </div>
+</div>
+
+<div style="max-width:960px; margin: 0 auto; padding: 0 24px;">
+
+  <!-- INFO CARDS: WHO / WHERE -->
+  <div style="margin-top: 36px; margin-bottom: 28px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+      <div class="info-card">
+        <div class="info-card-title">Who Is Invited to Attend?</div>
+        <ul class="info-list">
+          <li>Stake Leaders</li>
+          <li>Stake and Ward Welfare &amp; Self-Reliance Committee Members</li>
+          <li>Bishoprics, Elders Quorum and Relief Society Presidencies</li>
+          <li>Ministering Brothers &amp; Sisters</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-title">Where to Begin</div>
+        <p class="info-text">The Orientation begins in the <strong>Deseret Industries Facility</strong>. Follow the signs to enter the door on the <strong>west side of the building</strong> near the donation drop off area.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- REGISTRATION PANELS -->
+  <div style="margin-bottom: 36px;">
+    <div class="section-heading">Register to Attend</div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+
+      <div class="reg-card reg-inperson">
+        <div class="reg-icon">🏛️</div>
+        <div class="reg-label">In-Person Option</div>
+        <p class="reg-desc">Register below and select one of the 4 available session times you will attend.</p>
+        <a class="reg-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfaOPHUmIzai7FHY6n6wJLTfTHRF3oxRBCtwaZdLNQgOcVhiQ/viewform" target="_blank">Register for In-Person →</a>
+      </div>
+
+      <div class="reg-card reg-virtual">
+        <div class="reg-icon">💻</div>
+        <div class="reg-label">Virtual Option</div>
+        <p class="reg-desc">Join the <strong>10:00 AM Virtual Session</strong> via Zoom. Register using the link below.</p>
+        <a class="reg-btn reg-btn-virtual" href="https://churchofjesuschrist.zoom.us/j/96056837135?pwd=OhsAQO4Rd8DoWgA7hcGgZFGP7ChXie.1" target="_blank">Join Virtual Session →</a>
+        <div class="zoom-info">Meeting ID: 960 5683 7135 &nbsp;·&nbsp; Passcode: 580487</div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+  <!-- HOW IT WORKS -->
+  <div style="margin-bottom: 36px;">
+    <div class="section-heading">How It Works</div>
+    <div class="how-it-works" style="padding: 0;">
+      <p>
+        Four groups rotate through the same nine stops in a staggered fashion. Each group begins at a different starting point and progresses through all locations. <strong>Sessions 1–4 represent the four time blocks each group visits each location,</strong> not four separate groups — every attendee will visit all stops. The walk between Deseret Industries and the Home Storage Center occurs between those two stops.
+      </p>
+    </div>
+  </div>
+
+  <!-- SESSION BLOCKS -->
+  <div style="margin-bottom: 36px;">
+    <div class="section-heading">Session Time Blocks</div>
+    <div class="sessions-grid">
+
+      <!-- SESSION 1 -->
+      <div class="session-block">
+        <div class="session-header">
+          <span class="session-number">Session 1</span>
+          <span class="session-time">8:30 AM – 11:09 AM</span>
+        </div>
+        <div class="session-body">
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Transitional Services Office</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">8:30 – 8:39</div>
+              <div class="duration-badge">9 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Development Counseling</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">8:40 – 8:59</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Deseret Industries + Tour</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:00 – 9:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Home Storage Center</span>
+              <span class="stop-location">Home Storage Center</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:30 – 9:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Bishop's Storehouse</span>
+              <span class="stop-location">Bishop's Storehouse</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:50 – 10:09</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Employment Services</span>
+              <span class="stop-location">Employment Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:10 – 10:29</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Family Services</span>
+              <span class="stop-location">Family Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:30 – 10:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">BYU Pathway Worldwide</span>
+              <span class="stop-location">Conference Room</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:50 – 11:09</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION 2 -->
+      <div class="session-block">
+        <div class="session-header">
+          <span class="session-number">Session 2</span>
+          <span class="session-time">9:00 AM – 11:39 AM</span>
+        </div>
+        <div class="session-body">
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Transitional Services Office</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:00 – 9:09</div>
+              <div class="duration-badge">9 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Development Counseling</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:10 – 9:29</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Deseret Industries + Tour</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:30 – 9:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Home Storage Center</span>
+              <span class="stop-location">Home Storage Center</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:00 – 10:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Bishop's Storehouse</span>
+              <span class="stop-location">Bishop's Storehouse</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:20 – 10:39</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Employment Services</span>
+              <span class="stop-location">Employment Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:40 – 10:59</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Family Services</span>
+              <span class="stop-location">Family Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:00 – 11:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">BYU Pathway Worldwide</span>
+              <span class="stop-location">Conference Room</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:20 – 11:39</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION 3 -->
+      <div class="session-block">
+        <div class="session-header">
+          <span class="session-number">Session 3</span>
+          <span class="session-time">9:30 AM – 12:09 PM</span>
+        </div>
+        <div class="session-body">
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Transitional Services Office</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:30 – 9:39</div>
+              <div class="duration-badge">9 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Development Counseling</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">9:40 – 9:59</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Deseret Industries + Tour</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:00 – 10:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Home Storage Center</span>
+              <span class="stop-location">Home Storage Center</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:30 – 10:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Bishop's Storehouse</span>
+              <span class="stop-location">Bishop's Storehouse</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:50 – 11:09</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Employment Services</span>
+              <span class="stop-location">Employment Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:10 – 11:29</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Family Services</span>
+              <span class="stop-location">Family Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:30 – 11:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">BYU Pathway Worldwide</span>
+              <span class="stop-location">Conference Room</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:50 – 12:09</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSION 4 -->
+      <div class="session-block">
+        <div class="session-header">
+          <span class="session-number">Session 4</span>
+          <span class="session-time">10:00 AM – 12:39 PM</span>
+        </div>
+        <div class="session-body">
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Transitional Services Office</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:00 – 10:09</div>
+              <div class="duration-badge">9 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Development Counseling</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:10 – 10:29</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Deseret Industries + Tour</span>
+              <span class="stop-location">DI Conf Rm #1 or #2</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">10:30 – 10:49</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Home Storage Center</span>
+              <span class="stop-location">Home Storage Center</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:00 – 11:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Bishop's Storehouse</span>
+              <span class="stop-location">Bishop's Storehouse</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:20 – 11:39</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Employment Services</span>
+              <span class="stop-location">Employment Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">11:40 – 11:59</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">Family Services</span>
+              <span class="stop-location">Family Services</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">12:00 – 12:19</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+          <div class="stop-row">
+            <div class="stop-info">
+              <span class="stop-name">BYU Pathway Worldwide</span>
+              <span class="stop-location">Conference Room</span>
+            </div>
+            <div class="stop-time">
+              <div class="time-range">12:20 – 12:39</div>
+              <div class="duration-badge">20 min</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /sessions-grid -->
+  </div>
+
+  <!-- LOCATIONS REFERENCE TABLE -->
+  <div style="margin-bottom: 36px;">
+    <div class="section-heading">Quick Reference: All Locations</div>
+    <table class="location-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Stop / Presenter</th>
+          <th>Location</th>
+          <th>Duration</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td style="font-weight:600; color:var(--navy);">Transitional Services Office</td>
+          <td>DI Conf Rm #1 or #2</td>
+          <td>9 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td style="font-weight:600; color:var(--navy);">Development Counseling</td>
+          <td>DI Conf Rm #1 or #2</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td style="font-weight:600; color:var(--navy);">Deseret Industries + Tour</td>
+          <td>DI Conf Rm #1 or #2</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td style="color:var(--gold); font-weight:700;">→</td>
+          <td colspan="4" style="color:var(--text-light); font-style:italic; font-size:13px;">Walk from Deseret Industries to Home Storage Center</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td style="font-weight:600; color:var(--navy);">Home Storage Center</td>
+          <td>Home Storage Center</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td style="font-weight:600; color:var(--navy);">Bishop's Storehouse</td>
+          <td>Bishop's Storehouse</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td style="font-weight:600; color:var(--navy);">Employment Services</td>
+          <td>Employment Services</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td style="font-weight:600; color:var(--navy);">Family Services</td>
+          <td>Family Services</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td style="font-weight:600; color:var(--navy);">BYU Pathway Worldwide</td>
+          <td>Conference Room</td>
+          <td>20 min</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- NOTE -->
+  <div style="margin-bottom: 48px;">
+    <div class="note-inner">
+      <div class="note-icon">📍</div>
+      <p>
+        <strong>Transition note:</strong> After completing the Deseret Industries stop, all groups will walk together to the Home Storage Center. Please allow a few minutes for this transition. Stops 4–8 are self-guided rotations and all occur in separate rooms at the same facility.
+      </p>
+    </div>
+  </div>
+
+</div><!-- /main wrapper -->
+
+<div class="footer">
+  Leader Resource Orientation &nbsp;·&nbsp; Saturday, April 11, 2026 &nbsp;·&nbsp; Springville Welfare Complex
+</div>
+
+</body>
+</html>
